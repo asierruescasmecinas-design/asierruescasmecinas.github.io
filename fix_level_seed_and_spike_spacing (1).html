@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-950 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortnite & Ninjago Legends Runner HD - Ultra Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter, Orbitron & Rajdhani for High-Tech Gaming Feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s infinite linear',
+                        'glow-pulse': 'glowPulse 2s infinite ease-in-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        },
+                        glowPulse: {
+                            '0%, 100%': { opacity: '0.6', filter: 'drop-shadow(0 0 8px rgba(16,185,129,0.5))' },
+                            '50%': { opacity: '1', filter: 'drop-shadow(0 0 20px rgba(6,182,212,0.9))' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% -20%, #1e1b4b 0%, #0f172a 45%, #020617 100%);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #10b981, #06b6d4);
+            border-radius: 8px;
+            border: 2px solid rgba(15, 23, 42, 0.9);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #34d399, #38bdf8);
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 15px 35px -5px rgba(6, 182, 212, 0.3);
+        }
+
+        .skin-card {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .skin-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: rgba(6, 182, 212, 0.7);
+            box-shadow: 0 20px 40px -5px rgba(6, 182, 212, 0.4);
+        }
+
+        .neon-border-cyan {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.35), inset 0 0 15px rgba(6, 182, 212, 0.15);
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(16,185,129,0.9), 0 0 40px rgba(6,182,212,0.7); }
+            50% { text-shadow: 0 0 30px rgba(168,85,247,0.95), 0 0 55px rgba(16,185,129,0.95); }
+        }
+        .neon-title-glow {
+            animation: titleGlow 3s infinite ease-in-out;
+        }
+
+        .btn-glow {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.35);
+        }
+        .btn-glow::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(60deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: rotate(30deg);
+            transition: 0.8s;
+            opacity: 0;
+        }
+        .btn-glow:hover::after {
+            opacity: 1;
+            left: 100%;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.85);
+            transform: translateY(-3px) scale(1.03);
+        }
+        .btn-glow:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .tab-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        .tab-active {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+            border: 1px solid rgba(52, 211, 153, 0.9) !important;
+            background: linear-gradient(135deg, #10b981 0%, #0d9488 100%) !important;
+            color: #020617 !important;
+        }
+
+        /* Enforce individual standalone views that expand cleanly without overlapping */
+        .tab-view-container {
+            width: 100%;
+            max-width: 80rem;
+            min-height: 520px;
+            max-height: 720px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rarity-mythic {
+            background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.45), rgba(15, 23, 42, 0.98));
+            border-color: rgba(245, 158, 11, 0.7) !important;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+        }
+        .rarity-legendary {
+            background: radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.45), rgba(15, 23, 42, 0.98));
+            border-color: rgba(168, 85, 247, 0.7) !important;
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.2);
+        }
+        .rarity-epic {
+            background: radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.45), rgba(15, 23, 42, 0.98));
+            border-color: rgba(6, 182, 212, 0.7) !important;
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
+        }
+        .rarity-rare {
+            background: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.45), rgba(15, 23, 42, 0.98));
+            border-color: rgba(16, 185, 129, 0.7) !important;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+        }
+
+        canvas {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="h-full bg-slate-950 text-slate-100 flex flex-col justify-between overflow-hidden">
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-modal" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-6">
+        <div id="toast-content" class="px-7 py-4 rounded-2xl glass-panel border-2 border-cyan-400/60 shadow-[0_0_30px_rgba(6,182,212,0.4)] flex items-center gap-3.5 text-sm font-black text-white">
+            <i id="toast-icon" class="fa-solid fa-circle-info text-cyan-400 text-2xl"></i>
+            <span id="toast-msg" class="tracking-wide">Notificación</span>
+        </div>
+    </div>
+
+    <!-- HEADER / STATS BANNER -->
+    <header class="w-full bg-slate-950/95 border-b border-slate-800/90 px-6 py-4 z-30 flex flex-wrap items-center justify-between gap-4 shadow-2xl backdrop-blur-3xl">
+        <div class="flex items-center gap-4">
+            <div class="relative w-14 h-14 p-3 rounded-2xl bg-gradient-to-tr from-emerald-500 via-cyan-400 to-indigo-500 flex items-center justify-center text-slate-950 text-2xl font-black shadow-xl shadow-emerald-500/40 animate-pulse-slow border border-cyan-200/60 ring-2 ring-emerald-500/20">
+                <i class="fa-solid fa-dragon animate-float text-slate-950 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"></i>
+            </div>
+            <div>
+                <h1 class="font-display text-xl sm:text-2xl font-black tracking-wider uppercase text-slate-100 flex items-center gap-2.5 neon-title-glow">
+                    LEGENDS <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-purple-400">RUNNER</span>
+                    <span class="text-[10px] bg-gradient-to-r from-emerald-500/40 via-cyan-500/40 to-purple-500/40 text-cyan-300 border border-cyan-400/80 px-3 py-1 rounded-full font-extrabold tracking-widest shadow-[0_0_20px_rgba(6,182,212,0.7)]">ULTRA HD</span>
+                </h1>
+                <p class="text-[11px] text-cyan-400/90 font-bold hidden sm:block tracking-wider font-tech">🌀 Ninjago × Fortnite • Multiverso Arcade 60 FPS</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3 flex-wrap">
+            <!-- V-BUCKS DISPLAY -->
+            <div class="bg-slate-900/90 border border-cyan-500/60 rounded-2xl px-4 py-2 flex items-center gap-3 shadow-lg shadow-cyan-500/20 neon-border-cyan">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-400 to-blue-600 text-slate-950 flex items-center justify-center font-black text-sm shadow-md ring-1 ring-cyan-300/40">V</div>
+                <div class="flex flex-col">
+                    <span class="text-[9px] text-cyan-400 font-black uppercase tracking-wider font-tech">V-Bucks</span>
+                    <span id="player-coins-display" class="text-sm sm:text-base font-black text-cyan-300 font-display">900</span>
+                </div>
+            </div>
+
+            <!-- PLAYER NICKNAME DISPLAY & EDIT -->
+            <button onclick="promptChangeName()" title="Haz clic para cambiar tu nombre" class="bg-slate-900/90 border border-emerald-500/60 hover:border-emerald-400 rounded-2xl px-4 py-2 flex items-center gap-2.5 shadow-lg transition-all active:scale-95 group hover:shadow-emerald-500/20">
+                <i class="fa-solid fa-user-ninja text-emerald-400 text-base group-hover:scale-120 transition-transform"></i>
+                <div class="flex flex-col text-left">
+                    <span class="text-[9px] text-slate-400 font-black uppercase font-tech">Jugador</span>
+                    <span id="player-name-display" class="text-xs sm:text-sm font-black text-emerald-300 truncate max-w-[110px]">NinjaPro</span>
+                </div>
+                <i class="fa-solid fa-pen text-[10px] text-slate-500 group-hover:text-emerald-400 transition-colors"></i>
+            </button>
+
+            <!-- DAILY REWARD -->
+            <button id="daily-reward-btn" onclick="claimDailyReward()" class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-teal-400 hover:from-cyan-300 hover:to-teal-300 text-slate-950 font-black px-4.5 py-2.5 rounded-2xl text-xs flex items-center gap-2 shadow-xl shadow-emerald-500/20 transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none font-display">
+                <i id="daily-reward-icon" class="fa-solid fa-gift text-sm animate-bounce"></i>
+                <span id="daily-reward-text">Diario: +1,000 V</span>
+            </button>
+
+            <!-- DIFFICULTY SELECT -->
+            <div class="bg-slate-900/90 border border-indigo-500/60 rounded-2xl px-3.5 py-2 flex items-center gap-2 shadow-md">
+                <i class="fa-solid fa-gauge-high text-indigo-400 text-xs"></i>
+                <select id="difficulty-select" onchange="changeDifficulty(this.value)" class="bg-transparent text-xs font-black text-slate-200 focus:outline-none cursor-pointer font-tech">
+                    <option value="EASY" class="bg-slate-900 text-emerald-400">🟢 Stereo Madness</option>
+                    <option value="NORMAL" class="bg-slate-900 text-sky-400" selected>🟦 Back On Track</option>
+                    <option value="HARD" class="bg-slate-900 text-amber-400">🟧 Polargeist</option>
+                    <option value="INSANE" class="bg-slate-900 text-purple-400">🟪 Clutterfunk</option>
+                    <option value="DEMON" class="bg-slate-900 text-rose-500">👹 Clubstep</option>
+                </select>
+            </div>
+
+            <!-- RECORD -->
+            <div class="bg-slate-900/90 border border-amber-500/60 rounded-2xl px-4 py-2 flex items-center gap-2.5 shadow-md">
+                <i class="fa-solid fa-trophy text-amber-400 text-base"></i>
+                <div class="flex flex-col">
+                    <span class="text-[9px] text-slate-400 font-black uppercase font-tech">Récord</span>
+                    <span id="player-highscore-display" class="text-sm sm:text-base font-black text-amber-400 font-display">0%</span>
+                </div>
+            </div>
+
+            <!-- TAB NAV -->
+            <div class="flex bg-slate-950/95 p-1.5 rounded-2xl border border-slate-800 gap-1.5 overflow-x-auto max-w-full shadow-inner">
+                <button onclick="switchTab('play')" id="tab-play-btn" class="px-4 py-2.5 rounded-xl text-xs font-black tab-btn tab-active flex items-center gap-2 font-display">
+                    <i class="fa-solid fa-play text-xs"></i> JUGAR
+                </button>
+                <button onclick="switchTab('map')" id="tab-map-btn" class="px-4 py-2.5 rounded-xl text-xs font-black tab-btn text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap font-display">
+                    <i class="fa-solid fa-map-location-dot text-amber-400"></i> MAPAS (80)
+                </button>
+                <button onclick="switchTab('leaderboard')" id="tab-leaderboard-btn" class="px-4 py-2.5 rounded-xl text-xs font-black tab-btn text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap font-display">
+                    <i class="fa-solid fa-ranking-star text-yellow-400"></i> RANKING
+                </button>
+                <button onclick="switchTab('builder')" id="tab-builder-btn" class="px-4 py-2.5 rounded-xl text-xs font-black tab-btn text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap font-display">
+                    <i class="fa-solid fa-hammer text-cyan-400"></i> CREADOR
+                </button>
+                <button onclick="switchTab('locker')" id="tab-locker-btn" class="px-4 py-2.5 rounded-xl text-xs font-black tab-btn text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap font-display">
+                    <i class="fa-solid fa-shirt text-pink-400"></i> ARMARIO
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="relative w-full flex-1 flex flex-col items-center justify-start p-3 sm:p-6 overflow-y-auto custom-scrollbar">
+
+        <!-- VIEW 1: GAMEPLAY -->
+        <div id="game-view" class="tab-view-container relative w-full max-w-5xl my-auto flex flex-col items-center justify-center">
+            <div class="relative w-full h-[390px] sm:h-[490px] bg-slate-900 border-2 border-slate-800 rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/10">
+                <canvas id="game-canvas" class="w-full h-full block bg-slate-950"></canvas>
+
+                <!-- HUD OVERLAY -->
+                <div id="game-hud" class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10">
+                    <div class="flex gap-3">
+                        <div class="bg-slate-950/85 border border-emerald-500/50 rounded-2xl px-4 py-2.5 backdrop-blur-xl min-w-[150px] shadow-xl">
+                            <div class="text-[9px] text-emerald-400 font-black uppercase tracking-wider font-tech">PROGRESO</div>
+                            <div id="hud-score" class="text-xl sm:text-2xl font-black text-emerald-300 font-display">0%</div>
+                            <div class="w-full bg-slate-800/80 h-2.5 rounded-full overflow-hidden mt-1 p-0.5 border border-slate-700">
+                                <div id="hud-progress-bar" class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 h-full w-0 rounded-full transition-all duration-150 shadow-md"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/85 border border-cyan-500/50 rounded-2xl px-4 py-2.5 backdrop-blur-xl flex flex-col justify-center shadow-xl">
+                            <div class="text-[9px] text-cyan-400 font-black uppercase tracking-wider font-tech">MONEDAS V</div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-black text-cyan-400">+</span>
+                                <span id="hud-session-coins" class="text-xl sm:text-2xl font-black text-cyan-300 font-display">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <!-- COUNTER IN TOP RIGHT CORNER -->
+                        <div class="bg-purple-950/85 border border-purple-500/60 rounded-2xl px-3.5 py-2 backdrop-blur-xl flex flex-col items-center justify-center shadow-xl">
+                            <div class="text-[9px] text-purple-300 font-black uppercase tracking-wider font-tech">INTENTO</div>
+                            <div id="hud-attempt-counter" class="text-base sm:text-lg font-black text-purple-200 font-display">#1</div>
+                        </div>
+
+                        <div id="hud-diff-badge" class="bg-slate-950/85 border border-indigo-500/50 px-4 py-2.5 rounded-2xl backdrop-blur-xl flex items-center gap-2.5 shadow-xl">
+                            <span id="hud-diff-icon" class="text-xl">🟦</span>
+                            <span id="hud-diff-name" class="text-xs font-black text-white uppercase font-display">NORMAL</span>
+                        </div>
+
+                        <div id="hud-ability-badge" class="bg-slate-950/85 border border-purple-500/50 px-4 py-2.5 rounded-2xl backdrop-blur-xl flex flex-col items-end shadow-xl relative overflow-hidden">
+                            <span class="text-[9px] text-purple-300 font-black uppercase tracking-wider font-tech">PODER [E]</span>
+                            <span id="hud-ability-title" class="text-xs font-black text-purple-200 font-display">ESCUDO NEÓN</span>
+                            <span id="hud-ability-cd" class="text-[10px] text-emerald-400 font-extrabold font-mono mt-0.5">LISTO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVERLAY SCREEN -->
+                <div id="game-overlay" class="absolute inset-0 bg-slate-950/90 backdrop-blur-2xl flex flex-col items-center justify-center p-6 z-20 text-center">
+                    <div id="overlay-icon" class="w-24 h-24 rounded-3xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 flex items-center justify-center text-4xl mb-4 shadow-2xl animate-pulse">
+                        <i class="fa-solid fa-khanda"></i>
+                    </div>
+                    <h2 id="overlay-title" class="font-display text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-purple-400 mb-2 tracking-tight neon-title-glow">LEGENDS RUNNER HD</h2>
+                    <p id="overlay-subtitle" class="text-xs sm:text-sm text-slate-300 max-w-lg mb-4 leading-relaxed font-semibold">
+                        Presiona <span class="text-purple-300 font-bold">[E]</span> para activar tu Habilidad Especial.
+                    </p>
+                    <div id="attempt-info-overlay" class="text-xs font-black text-purple-300 font-display mb-4 bg-purple-950/60 px-4 py-1.5 rounded-full border border-purple-500/40">
+                        Intento #1
+                    </div>
+
+                    <!-- EQUIPPED SKIN MINI DISPLAY BANNER -->
+                    <div id="equipped-preview-badge" class="mb-6 px-6 py-3.5 bg-slate-900/90 border border-emerald-500/50 rounded-2xl flex items-center gap-4 shadow-2xl backdrop-blur-md">
+                        <div id="equipped-preview-icon" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-400 to-teal-500 text-slate-950 flex items-center justify-center font-black text-2xl shadow-lg ring-2 ring-emerald-400/50">
+                            <i id="equipped-preview-fa-icon" class="fa-solid fa-cube"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-[10px] text-slate-400 font-black uppercase tracking-wider font-tech">Skin Equipada</div>
+                            <div id="equipped-preview-name" class="text-base font-black text-emerald-300 font-display">Kevin El Cubo</div>
+                        </div>
+                    </div>
+
+                    <div id="overlay-action-buttons" class="flex flex-wrap justify-center gap-4">
+                        <button id="start-game-btn" onclick="startGame()" class="btn-glow px-8 py-4 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-500 text-slate-950 font-black text-base rounded-2xl shadow-xl flex items-center gap-3 font-display tracking-wider">
+                            <i class="fa-solid fa-play"></i> INICIAR CARRERA (ENTER)
+                        </button>
+                        <button onclick="switchTab('map')" class="px-6 py-4 bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-base rounded-2xl border border-amber-500/40 flex items-center gap-2 font-display">
+                            <i class="fa-solid fa-map"></i> NIVELES
+                        </button>
+                    </div>
+
+                    <!-- VICTORY OPTIONS DIALOG -->
+                    <div id="victory-options" class="hidden flex-wrap justify-center gap-3 mt-4 w-full max-w-lg">
+                        <button onclick="playNextLevel()" class="btn-glow px-6 py-3.5 bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-black text-sm rounded-2xl shadow-xl flex items-center justify-center gap-2 flex-1 min-w-[160px] font-display">
+                            <i class="fa-solid fa-forward-step"></i> SIGUIENTE NIVEL
+                        </button>
+                        <button onclick="saveAndStay()" class="px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 font-black text-sm rounded-2xl border border-cyan-500/40 flex items-center justify-center gap-2 flex-1 min-w-[140px] font-display">
+                            <i class="fa-solid fa-floppy-disk"></i> GUARDAR
+                        </button>
+                        <button onclick="switchTab('locker')" class="px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-pink-300 font-black text-sm rounded-2xl border border-pink-500/40 flex items-center justify-center gap-2 flex-1 min-w-[140px] font-display">
+                            <i class="fa-solid fa-vest"></i> ARMARIO
+                        </button>
+                        <button onclick="switchTab('map')" class="px-5 py-3.5 bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-sm rounded-2xl border border-amber-500/40 flex items-center justify-center gap-2 flex-1 min-w-[140px] font-display">
+                            <i class="fa-solid fa-bars font-black"></i> MENÚ NIVELES
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TOUCH CONTROLS OVERLAY -->
+                <div class="absolute bottom-4 left-4 right-4 flex justify-between gap-3 pointer-events-auto sm:hidden z-10">
+                    <button id="touch-jump-btn" class="flex-1 bg-slate-950/90 border-2 border-emerald-500/70 text-emerald-300 font-black py-4 rounded-2xl text-xs active:bg-emerald-500 active:text-slate-950 flex items-center justify-center gap-2 shadow-xl font-display">
+                        <i class="fa-solid fa-arrow-up text-lg"></i> SALTAR
+                    </button>
+                    <button id="touch-ability-btn" onclick="triggerAbility()" class="bg-purple-950/90 border-2 border-purple-500/80 text-purple-200 font-black px-7 py-4 rounded-2xl text-xs active:bg-purple-600 shadow-xl font-display">
+                        <i class="fa-solid fa-bolt text-amber-300 text-lg"></i> PODER [E]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: MAP SELECTOR (80 NIVELES NORMALES) -->
+        <div id="map-view" class="tab-view-container w-full max-w-5xl bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 shadow-2xl glass-panel hidden flex-col">
+            <div class="pb-4 border-b border-slate-800/80 flex justify-between items-center">
+                <div>
+                    <h2 class="font-display text-xl sm:text-3xl font-black text-white flex items-center gap-3">
+                        <i class="fa-solid fa-map-location-dot text-amber-400"></i> NIVELES NORMALES (80 NIVELES)
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Supera carreras secuenciales y gana recompensas masivas de V-Bucks.</p>
+                </div>
+            </div>
+            <div id="map-levels-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-6"></div>
+        </div>
+
+        <!-- VIEW 3: LEADERBOARD -->
+        <div id="leaderboard-view" class="tab-view-container w-full max-w-5xl bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 shadow-2xl glass-panel hidden flex-col">
+            <div class="pb-4 border-b border-slate-800/80 flex items-center justify-between">
+                <div>
+                    <h2 class="font-display text-xl sm:text-3xl font-black text-yellow-400 flex items-center gap-3">
+                        <i class="fa-solid fa-trophy"></i> TABLA DE CLASIFICACIÓN GLOBAL
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Los mejores corredores leyenda del Multiverso Fusión.</p>
+                </div>
+            </div>
+            <div id="leaderboard-content" class="py-6 flex flex-col gap-3"></div>
+        </div>
+
+        <!-- VIEW 4: BUILDER -->
+        <div id="builder-view" class="tab-view-container w-full max-w-5xl bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 shadow-2xl glass-panel hidden flex-col">
+            <div class="pb-4 border-b border-slate-800/80">
+                <h2 class="font-display text-xl sm:text-3xl font-black text-cyan-400 flex items-center gap-3">
+                    <i class="fa-solid fa-hammer"></i> CREADOR DE NIVELES Y COMUNIDAD
+                </h2>
+                <p class="text-xs text-slate-400 mt-1">Diseña tu propia pista con trampas personalizadas y publícala.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 py-6">
+                <div class="bg-slate-950/80 p-5 rounded-2xl border border-slate-800 flex flex-col gap-4 shadow-xl">
+                    <h3 class="text-sm font-black text-white font-display">Configurar Nivel</h3>
+                    <input id="builder-level-name" type="text" placeholder="Nombre del mapa..." class="bg-slate-900 border border-slate-700 px-4 py-3 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-400">
+                    <select id="builder-diff" class="bg-slate-900 border border-slate-700 px-4 py-3 rounded-xl text-xs text-white">
+                        <option value="EASY">Fácil</option>
+                        <option value="NORMAL" selected>Normal</option>
+                        <option value="HARD">Difícil</option>
+                    </select>
+
+                    <div class="text-xs font-black text-slate-400 font-tech">Añadir Obstáculos:</div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="addBuilderElement('spike')" class="px-3 py-2.5 bg-rose-500/20 border border-rose-500/40 text-rose-300 rounded-xl text-xs font-bold hover:bg-rose-500/30">+ Pincho</button>
+                        <button onclick="addBuilderElement('block')" class="px-3 py-2.5 bg-slate-800 border border-slate-600 text-slate-200 rounded-xl text-xs font-bold hover:bg-slate-700">+ Bloque</button>
+                        <button onclick="addBuilderElement('pad')" class="px-3 py-2.5 bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 rounded-xl text-xs font-bold hover:bg-cyan-500/30">+ Trampolín</button>
+                        <button onclick="addBuilderElement('coin')" class="px-3 py-2.5 bg-amber-500/20 border border-amber-500/40 text-amber-300 rounded-xl text-xs font-bold hover:bg-amber-500/30">+ Moneda V</button>
+                    </div>
+
+                    <div id="builder-summary" class="text-xs text-cyan-400 font-mono mt-2 bg-slate-900 p-2.5 rounded-xl border border-slate-800">Elementos: 0</div>
+
+                    <button onclick="submitCustomLevel()" class="w-full mt-2 py-3.5 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-black rounded-xl text-xs hover:opacity-90 transition-all shadow-lg font-display">
+                        🚀 GUARDAR Y PUBLICAR NIVEL
+                    </button>
+                </div>
+
+                <div class="lg:col-span-2 bg-slate-950/80 p-5 rounded-2xl border border-slate-800 flex flex-col shadow-xl">
+                    <h3 class="text-sm font-black text-white mb-3 font-display">Mapas Guardados y Moderación</h3>
+                    <div id="submitted-levels-list" class="flex flex-col gap-3 overflow-y-auto max-h-[320px] custom-scrollbar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 5: LOCKER & SKINS HD GALLERY -->
+        <div id="locker-view" class="tab-view-container w-full max-w-6xl bg-slate-900/90 border border-slate-800/80 rounded-3xl p-6 shadow-2xl glass-panel hidden flex-col">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
+                <div>
+                    <h2 class="font-display text-xl sm:text-3xl font-black text-white flex items-center gap-3">
+                        <i class="fa-solid fa-vest text-pink-400"></i> ARMARIO DE SKINS LEYENDA (ULTRA HD)
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Personajes de Ninjago, Fortnite y Anime con habilidades especiales.</p>
+                </div>
+                <div class="relative w-full md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-500 text-xs"></i>
+                    <input id="char-search-input" onkeyup="renderLocker()" type="text" placeholder="Buscar skin por nombre..." class="bg-slate-950 border border-slate-700/80 rounded-2xl pl-10 pr-4 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-cyan-400 w-full shadow-inner">
+                </div>
+            </div>
+
+            <!-- CATEGORY TABS -->
+            <div class="flex items-center gap-2 py-4 overflow-x-auto custom-scrollbar border-b border-slate-800/80">
+                <button onclick="setLockerCategory('ALL')" id="cat-btn-ALL" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-display">🌟 TODOS</button>
+                <button onclick="setLockerCategory('NINJAGO')" id="cat-btn-NINJAGO" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">🌀 NINJAGO</button>
+                <button onclick="setLockerCategory('FORTNITE')" id="cat-btn-FORTNITE" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">🎯 FORTNITE</button>
+                <button onclick="setLockerCategory('DRAGONBALL')" id="cat-btn-DRAGONBALL" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">🐉 DRAGON BALL</button>
+                <button onclick="setLockerCategory('MARVEL')" id="cat-btn-MARVEL" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">🦸 MARVEL</button>
+                <button onclick="setLockerCategory('DC')" id="cat-btn-DC" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">🦇 DC</button>
+                <button onclick="setLockerCategory('STARWARS')" id="cat-btn-STARWARS" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">⚔️ STAR WARS</button>
+                <button onclick="setLockerCategory('POKEMON')" id="cat-btn-POKEMON" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">⚡ POKÉMON</button>
+                <button onclick="setLockerCategory('MINECRAFT')" id="cat-btn-MINECRAFT" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">⛏️ MINECRAFT</button>
+                <button onclick="setLockerCategory('ANIME')" id="cat-btn-ANIME" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">🔥 ANIME</button>
+                <button onclick="setLockerCategory('GAMING')" id="cat-btn-GAMING" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display">🎮 GAMING</button>
+            </div>
+
+            <!-- SKINS GRID -->
+            <div id="characters-grid" class="flex-1 overflow-y-auto custom-scrollbar py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pr-2"></div>
+
+            <!-- PAGINATION CONTROLS -->
+            <div id="locker-pagination" class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-xs font-bold text-slate-400">
+                <button onclick="changeLockerPage(-1)" id="prev-page-btn" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl disabled:opacity-40 font-display">◀ Anterior</button>
+                <span id="page-info-display" class="font-tech text-cyan-300">Página 1 de 25</span>
+                <button onclick="changeLockerPage(1)" id="next-page-btn" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl disabled:opacity-40 font-display">Siguiente ▶</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS ENGINE LOGIC -->
+    <script>
+        // GLOBAL CANVAS SETUP
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // GENERATE 500 SKINS MULTIVERSE DATABASE
+        function generate500Skins() {
+            const baseSkins = [
+                { id: "skin_cube", name: "Kevin El Cubo", category: "GEOMETRY DASH", rarity: "rare", price: 0, color: "#a855f7", accent: "#e9d5ff", icon: "fa-cube", ability: "Salto Gravitacional", desc: "Entidad mística cúbica con energía de salto gravitacional." },
+                { id: "skin_lloyd", name: "Lloyd Spinjitzu", category: "NINJAGO", rarity: "mythic", price: 1500, color: "#10b981", accent: "#34d399", icon: "fa-dragon", ability: "Escudo Spinjitzu", desc: "El Ninja Verde supremo rodeado de energía dragón." },
+                { id: "skin_kai", name: "Kai Dragón Fuego", category: "NINJAGO", rarity: "legendary", price: 2000, color: "#ef4444", accent: "#f87171", icon: "fa-fire", ability: "Impulso de Fuego", desc: "Maestro del fuego con propulsión volcánica." },
+                { id: "skin_zane", name: "Zane Titanio Ice", category: "NINJAGO", rarity: "legendary", price: 2500, color: "#38bdf8", accent: "#bae6fd", icon: "fa-snowflake", ability: "Planador de Hielo", desc: "Nindroide helado capaz de flotar suavemente." },
+                { id: "skin_jay", name: "Jay Rayo Neón", category: "NINJAGO", rarity: "epic", price: 3000, color: "#6366f1", accent: "#a5b4fc", icon: "fa-bolt", ability: "Chispazo Neón", desc: "Ninja del rayo con destellos de alta velocidad." }
+            ];
+
+            const categoriesConfig = [
+                { cat: "DRAGONBALL", icon: "fa-circle-dot", colors: [["#f97316", "#fef08a"], ["#e11d48", "#fdba74"], ["#3b82f6", "#60a5fa"], ["#a855f7", "#f472b6"]], prefix: ["Goku", "Vegeta", "Gohan", "Piccolo", "Trunks", "Frieza", "Cell", "Broly", "Beerus", "Whis"] },
+                { cat: "MARVEL", icon: "fa-shield-halved", colors: [["#dc2626", "#fef08a"], ["#2563eb", "#dc2626"], ["#16a34a", "#4ade80"], ["#475569", "#cbd5e1"]], prefix: ["Spider-Man", "Iron Man", "Thor", "Hulk", "Wolverine", "Deadpool", "Capitán América", "Venom", "Thanos", "Doctor Strange"] },
+                { cat: "DC", icon: "fa-mask", colors: [["#1e293b", "#f59e0b"], ["#0284c7", "#ef4444"], ["#7c3aed", "#10b981"], ["#ea580c", "#fef08a"]], prefix: ["Batman", "Superman", "Flash", "Wonder Woman", "Joker", "Aquaman", "Cyborg", "Robin", "Nightwing", "Harley Quinn"] },
+                { cat: "STARWARS", icon: "fa-jedi", colors: [["#0d9488", "#5eead4"], ["#e11d48", "#f43f5e"], ["#eab308", "#fef08a"], ["#64748b", "#f8fafc"]], prefix: ["Luke", "Darth Vader", "Yoda", "Ahsoka", "Mandalorian", "Obi-Wan", "Maul", "Rey", "Kylo Ren", "Boba Fett"] },
+                { cat: "POKEMON", icon: "fa-bolt-lightning", colors: [["#eab308", "#ef4444"], ["#06b6d4", "#38bdf8"], ["#22c55e", "#86efac"], ["#a855f7", "#c084fc"]], prefix: ["Pikachu", "Charizard", "Mewtwo", "Lucario", "Greninja", "Gengar", "Rayquaza", "Blastoise", "Sceptile", "Zoroark"] },
+                { cat: "MINECRAFT", icon: "fa-cubes", colors: [["#15803d", "#86efac"], ["#78350f", "#a16207"], ["#0284c7", "#38bdf8"], ["#475569", "#94a3b8"]], prefix: ["Steve", "Alex", "Creeper", "Enderman", "Ender Dragon", "Wither", "Herobrine", "Aldeano", "Golem de Hierro", "Warden"] },
+                { cat: "ANIME", icon: "fa-fire-flame-curved", colors: [["#f97316", "#fef08a"], ["#dc2626", "#38bdf8"], ["#8b5cf6", "#c084fc"], ["#10b981", "#6ee7b7"]], prefix: ["Naruto", "Sasuke", "Luffy", "Zoro", "Tanjiro", "Nezuko", "Eren", "Levi", "Saitama", "Deku"] },
+                { cat: "GAMING", icon: "fa-gamepad", colors: [["#2563eb", "#60a5fa"], ["#dc2626", "#f87171"], ["#16a34a", "#4ade80"], ["#d97706", "#fcd34d"]], prefix: ["Master Chief", "Kratos", "Link", "Mario", "Sonic", "Snake", "Gordon", "Doom Slayer", "Geralt", "Cloud"] },
+                { cat: "FORTNITE", icon: "fa-crosshair", colors: [["#8b5cf6", "#d8b4fe"], ["#f59e0b", "#fef08a"], ["#06b6d4", "#67e8f9"], ["#ec4899", "#fbcfe8"]], prefix: ["Renegade", "Peely", "Midas", "Drift", "Raven", "Omega", "Jonesy", "Slurp", "Cuddle", "Ragnarok"] },
+                { cat: "NINJAGO", icon: "fa-khanda", colors: [["#10b981", "#a7f3d0"], ["#ef4444", "#fca5a5"], ["#38bdf8", "#bae6fd"], ["#6366f1", "#c7d2fe"]], prefix: ["Lloyd", "Kai", "Zane", "Jay", "Cole", "Nya", "Wu", "Garmadon", "Morro", "Overlord"] }
+            ];
+
+            const rarities = ["rare", "epic", "legendary", "mythic"];
+            const variants = ["Prime", "Neón", "Ultra Instinto", "Cyber", "Dark", "Golden", "Shadow", "Quantum", "Omega", "Titan"];
+            const abilities = ["Escudo Spinjitzu", "Impulso Neón", "Super Velocidad", "Salto Gravitacional", "Planador Estelar", "Aura Divina", "Rayo Multiverso"];
+
+            let skins = [...baseSkins];
+            let counter = skins.length + 1;
+
+            while (skins.length < 500) {
+                const cfg = categoriesConfig[counter % categoriesConfig.length];
+                const baseName = cfg.prefix[counter % cfg.prefix.length];
+                const variant = variants[(Math.floor(counter / 7)) % variants.length];
+                const rarity = rarities[counter % rarities.length];
+                const colors = cfg.colors[counter % cfg.colors.length];
+                const price = (counter * 120) % 8500 + 1000;
+
+                skins.push({
+                    id: `skin_gen_${counter}`,
+                    name: `${baseName} ${variant}`,
+                    category: cfg.cat,
+                    rarity: rarity,
+                    price: price,
+                    color: colors[0],
+                    accent: colors[1],
+                    icon: cfg.icon,
+                    ability: abilities[counter % abilities.length],
+                    desc: `Versión ${variant} de ${baseName} del Multiverso Leyenda.`
+                });
+                counter++;
+            }
+            return skins;
+        }
+
+        const SKINS = generate500Skins();
+
+        // GAME STATE & PERSISTENCE
+        let playerData = {
+            name: "NinjaPro",
+            coins: 900,
+            unlockedLevels: 1,
+            unlockedSkins: ["skin_cube"],
+            equippedSkin: "skin_cube",
+            highscores: {},
+            levelAttempts: {},
+            lastDailyClaim: 0
+        };
+
+        const DIFF_SETTINGS = {
+            EASY: { speed: 5.5, gravity: 0.65, jump: -12.5, label: 'Stereo Madness', icon: '🟢' },
+            NORMAL: { speed: 7.0, gravity: 0.75, jump: -13.5, label: 'Back On Track', icon: '🟦' },
+            HARD: { speed: 8.5, gravity: 0.85, jump: -14.5, label: 'Polargeist', icon: '🟧' },
+            INSANE: { speed: 10.0, gravity: 0.95, jump: -15.5, label: 'Clutterfunk', icon: '🟪' },
+            DEMON: { speed: 11.5, gravity: 1.05, jump: -16.5, label: 'Clubstep', icon: '👹' }
+        };
+
+        let currentMode = 'NORMAL';
+        let currentLevelId = 1;
+        let difficulty = 'NORMAL';
+        let isPlaying = false;
+        let gameLoopId = null;
+        let sessionCoins = 0;
+        let activeCategory = 'ALL';
+        let currentLockerPage = 1;
+        const SKINS_PER_PAGE = 24;
+
+        // Portal Suction Animation State
+        let isWinningAnimation = false;
+        let portalAnimProgress = 0;
+
+        // Ability Cooldown Management (10 Seconds = 600 Frames @ 60fps)
+        const ABILITY_COOLDOWN_MAX = 600;
+        let abilityCooldownTimer = 0;
+
+        let player = {
+            x: 60,
+            y: 300,
+            width: 34,
+            height: 34,
+            vy: 0,
+            rotation: 0,
+            isGrounded: false,
+            hasShield: false,
+            shieldTime: 0
+        };
+
+        let builderElements = [];
+        let customLevels = [];
+
+        let keys = { jump: false };
+        let cameraX = 0;
+        let levelLength = 7000;
+        let obstacles = [];
+        let jumpPads = [];
+        let jumpOrbs = [];
+        let coinsList = [];
+
+        // BUILDER FUNCTIONS
+        function addBuilderElement(type) {
+            builderElements.push({ type: type, timestamp: Date.now() });
+            const summary = document.getElementById('builder-summary');
+            if (summary) summary.innerText = `Elementos: ${builderElements.length}`;
+            showToast(`Elemento ${type} añadido`);
+        }
+
+        function submitCustomLevel() {
+            const nameInput = document.getElementById('builder-level-name');
+            const name = nameInput ? nameInput.value.trim() : "";
+            if (!name) {
+                showToast("Por favor ponle un nombre al mapa", false);
+                return;
+            }
+            const diffSelect = document.getElementById('builder-diff');
+            const diff = diffSelect ? diffSelect.value : "NORMAL";
+
+            customLevels.push({
+                id: Date.now(),
+                name: name,
+                diff: diff,
+                count: builderElements.length
+            });
+
+            if (nameInput) nameInput.value = "";
+            builderElements = [];
+            const summary = document.getElementById('builder-summary');
+            if (summary) summary.innerText = `Elementos: 0`;
+
+            renderSubmittedLevels();
+            showToast("¡Mapa creado y guardado con éxito!");
+        }
+
+        function renderSubmittedLevels() {
+            const list = document.getElementById('submitted-levels-list');
+            if (!list) return;
+            list.innerHTML = "";
+
+            if (customLevels.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 italic">No hay mapas guardados aún.</p>`;
+                return;
+            }
+
+            customLevels.forEach(lvl => {
+                const item = document.createElement('div');
+                item.className = "p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-between";
+                item.innerHTML = `
+                    <div>
+                        <span class="text-xs font-bold text-cyan-300 font-display">${lvl.name}</span>
+                        <span class="text-[10px] text-slate-400 block">${lvl.diff} • ${lvl.count} elementos</span>
+                    </div>
+                    <button onclick="startSpecificLevel(1, 'NORMAL')" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/40 rounded-lg text-xs font-bold font-display">
+                        PROBAR
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // LOCKER & SKINS HD RENDER LOGIC
+        function setLockerCategory(cat) {
+            activeCategory = cat;
+            currentLockerPage = 1;
+            document.querySelectorAll('.cat-tab-btn').forEach(b => {
+                b.className = "cat-tab-btn px-4 py-2 rounded-xl text-xs font-black text-slate-300 hover:bg-slate-800 font-display";
+            });
+            const selectedBtn = document.getElementById(`cat-btn-${cat}`);
+            if (selectedBtn) {
+                selectedBtn.className = "cat-tab-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-display";
+            }
+            renderLocker();
+        }
+
+        function changeLockerPage(dir) {
+            currentLockerPage += dir;
+            renderLocker();
+        }
+
+        function renderLocker() {
+            const grid = document.getElementById('characters-grid');
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            const query = (document.getElementById('char-search-input')?.value || "").toLowerCase();
+
+            let filteredSkins = SKINS.filter(skin => {
+                if (activeCategory !== 'ALL' && skin.category !== activeCategory) return false;
+                if (query && !skin.name.toLowerCase().includes(query)) return false;
+                return true;
+            });
+
+            const totalPages = Math.max(1, Math.ceil(filteredSkins.length / SKINS_PER_PAGE));
+            if (currentLockerPage > totalPages) currentLockerPage = totalPages;
+            if (currentLockerPage < 1) currentLockerPage = 1;
+
+            const startIndex = (currentLockerPage - 1) * SKINS_PER_PAGE;
+            const pageSkins = filteredSkins.slice(startIndex, startIndex + SKINS_PER_PAGE);
+
+            document.getElementById('page-info-display').innerText = `Página ${currentLockerPage} de ${totalPages} (${filteredSkins.length} Skins)`;
+            document.getElementById('prev-page-btn').disabled = (currentLockerPage === 1);
+            document.getElementById('next-page-btn').disabled = (currentLockerPage === totalPages);
+
+            pageSkins.forEach(skin => {
+                const isUnlocked = playerData.unlockedSkins.includes(skin.id);
+                const isEquipped = playerData.equippedSkin === skin.id;
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl glass-card skin-card rarity-${skin.rarity} border flex flex-col justify-between shadow-2xl`;
+                
+                const rarityBadgeColor = 
+                    skin.rarity === 'mythic' ? 'bg-amber-500/30 text-amber-300 border-amber-500/50' :
+                    skin.rarity === 'legendary' ? 'bg-purple-500/30 text-purple-300 border-purple-500/50' :
+                    skin.rarity === 'epic' ? 'bg-cyan-500/30 text-cyan-300 border-cyan-500/50' :
+                    'bg-emerald-500/30 text-emerald-300 border-emerald-500/50';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[9px] uppercase tracking-widest font-black px-2.5 py-0.5 rounded-full border ${rarityBadgeColor} font-tech">
+                                ${skin.rarity}
+                            </span>
+                            <span class="text-[10px] text-slate-400 font-black uppercase font-tech tracking-wider">${skin.category}</span>
+                        </div>
+
+                        <div class="relative w-full h-32 rounded-xl flex items-center justify-center text-4xl text-slate-950 font-black mb-3.5 shadow-xl border border-white/20 overflow-hidden group" style="background: linear-gradient(135deg, ${skin.color}, ${skin.accent || skin.color})">
+                            <i class="fa-solid ${skin.icon} text-slate-950 group-hover:scale-125 transition-transform duration-300 filter drop-shadow"></i>
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+                        </div>
+
+                        <div class="text-base font-black text-white font-display mb-1 truncate">${skin.name}</div>
+                        <p class="text-[11px] text-slate-300 leading-tight mb-2 font-medium line-clamp-2">${skin.desc}</p>
+                        <div class="text-[10px] text-purple-300 font-extrabold uppercase mb-4 font-tech flex items-center gap-1.5">
+                            <i class="fa-solid fa-bolt text-amber-300"></i> ${skin.ability}
+                        </div>
+                    </div>
+
+                    <div>
+                        ${isEquipped ? `
+                            <button class="w-full py-2.5 bg-emerald-500/30 border border-emerald-400 text-emerald-300 rounded-xl text-xs font-black cursor-default font-display shadow-lg">
+                                ✓ EQUIPADA
+                            </button>
+                        ` : isUnlocked ? `
+                            <button onclick="equipSkin('${skin.id}')" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl text-xs font-black border border-emerald-400 font-display shadow-lg transition-all active:scale-95 cursor-pointer">
+                                EQUIPAR
+                            </button>
+                        ` : `
+                            <button onclick="buySkin('${skin.id}')" class="w-full py-2.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 rounded-xl text-xs font-black hover:opacity-90 flex items-center justify-center gap-1.5 font-display shadow-lg cursor-pointer">
+                                <i class="fa-solid fa-cart-shopping"></i> COMPRAR ${skin.price.toLocaleString()} V
+                            </button>
+                        `}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function equipSkin(id) {
+            playerData.equippedSkin = id;
+            saveData();
+            updateEquippedBadge();
+            renderLocker();
+            playSound('win');
+            
+            // Forzar actualización visual inmediata en el canvas
+            if (!isPlaying) {
+                renderGameGraphics();
+            }
+            
+            showToast("¡Skin equipada con éxito!");
+        }
+
+        function buySkin(id) {
+            const skin = SKINS.find(s => s.id === id);
+            if (!skin) return;
+
+            if (playerData.coins >= skin.price) {
+                playerData.coins -= skin.price;
+                playerData.unlockedSkins.push(id);
+                playerData.equippedSkin = id;
+                saveData();
+                updateEquippedBadge();
+                renderLocker();
+                playSound('win');
+                
+                if (!isPlaying) {
+                    renderGameGraphics();
+                }
+                
+                showToast(`¡Has comprado y equipado a ${skin.name}!`);
+            } else {
+                showToast("V-Bucks insuficientes para comprar esta skin.", false);
+            }
+        }
+
+        // --- PERSISTENCE & DATA STORAGE ---
+        function loadSavedData() {
+            try {
+                const saved = localStorage.getItem('fortnite_ninjago_runner_hd_save');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    playerData = { ...playerData, ...parsed };
+                }
+            } catch (e) {
+                console.warn("Could not load save data:", e);
+            }
+            updateHeaderStats();
+            updateEquippedBadge();
+            checkDailyRewardStatus();
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('fortnite_ninjago_runner_hd_save', JSON.stringify(playerData));
+            } catch (e) {
+                console.warn("Could not write save data:", e);
+            }
+            updateHeaderStats();
+        }
+
+        function updateHeaderStats() {
+            const coinsEl = document.getElementById('player-coins-display');
+            if (coinsEl) coinsEl.innerText = playerData.coins.toLocaleString();
+
+            const nameEl = document.getElementById('player-name-display');
+            if (nameEl) nameEl.innerText = playerData.name || 'NinjaPro';
+
+            const scoreEl = document.getElementById('player-highscore-display');
+            if (scoreEl) {
+                const maxPercent = playerData.highscores[`level_${currentLevelId}`] || 0;
+                scoreEl.innerText = `${maxPercent}%`;
+            }
+        }
+
+        function updateEquippedBadge() {
+            const equipped = SKINS.find(s => s.id === playerData.equippedSkin) || SKINS[0];
+            const nameEl = document.getElementById('equipped-preview-name');
+            const iconEl = document.getElementById('equipped-preview-fa-icon');
+            const boxEl = document.getElementById('equipped-preview-icon');
+            const abilityTitle = document.getElementById('hud-ability-title');
+
+            if (nameEl) nameEl.innerText = equipped.name;
+            if (iconEl) iconEl.className = `fa-solid ${equipped.icon}`;
+            if (boxEl) boxEl.style.background = `linear-gradient(135deg, ${equipped.color}, ${equipped.accent || equipped.color})`;
+            if (abilityTitle) abilityTitle.innerText = (equipped.ability || "ESCUDO NEÓN").toUpperCase();
+        }
+
+        function promptChangeName() {
+            const currentName = playerData.name || 'NinjaPro';
+            const newName = window.prompt("Ingresa tu nuevo apodo de jugador:", currentName);
+            if (newName !== null && newName.trim().length > 0) {
+                const cleanedName = newName.trim().substring(0, 16);
+                playerData.name = cleanedName;
+                saveData();
+                updateHeaderStats();
+                showToast(`¡Nombre actualizado a ${cleanedName}!`);
+            }
+        }
+
+        function checkDailyRewardStatus() {
+            const now = Date.now();
+            const oneDay = 24 * 60 * 60 * 1000;
+            const btn = document.getElementById('daily-reward-btn');
+            const txt = document.getElementById('daily-reward-text');
+
+            if (now - (playerData.lastDailyClaim || 0) < oneDay) {
+                if (btn) btn.disabled = true;
+                if (txt) txt.innerText = "Reclamado hoy";
+            } else {
+                if (btn) btn.disabled = false;
+                if (txt) txt.innerText = "Diario: +1,000 V";
+            }
+        }
+
+        function claimDailyReward() {
+            const now = Date.now();
+            playerData.coins += 1000;
+            playerData.lastDailyClaim = now;
+            saveData();
+            checkDailyRewardStatus();
+            playSound('win');
+            showToast("🎁 ¡Recompensa diaria reclamada (+1,000 V-Bucks)!");
+        }
+
+        function showToast(msg, isSuccess = true) {
+            const modal = document.getElementById('toast-modal');
+            const msgEl = document.getElementById('toast-msg');
+            const iconEl = document.getElementById('toast-icon');
+
+            if (!modal || !msgEl || !iconEl) return;
+
+            msgEl.innerText = msg;
+            iconEl.className = isSuccess 
+                ? "fa-solid fa-circle-check text-emerald-400 text-xl" 
+                : "fa-solid fa-triangle-exclamation text-rose-400 text-xl";
+
+            modal.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-6');
+            modal.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                modal.classList.remove('opacity-100', 'translate-y-0');
+                modal.classList.add('opacity-0', 'pointer-events-none', '-translate-y-6');
+            }, 3000);
+        }
+
+        // --- AUDIO SYNTHESIZER ---
+        function playSound(type) {
+            try {
+                const ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctxAudio.createOscillator();
+                const gain = ctxAudio.createGain();
+                osc.connect(gain);
+                gain.connect(ctxAudio.destination);
+
+                if (type === 'jump') {
+                    osc.frequency.setValueAtTime(150, ctxAudio.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(400, ctxAudio.currentTime + 0.15);
+                    gain.gain.setValueAtTime(0.2, ctxAudio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctxAudio.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(ctxAudio.currentTime + 0.15);
+                } else if (type === 'coin') {
+                    osc.frequency.setValueAtTime(600, ctxAudio.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1200, ctxAudio.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.15, ctxAudio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctxAudio.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(ctxAudio.currentTime + 0.1);
+                } else if (type === 'hit') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(200, ctxAudio.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(50, ctxAudio.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.3, ctxAudio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctxAudio.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctxAudio.currentTime + 0.25);
+                } else if (type === 'win') {
+                    osc.frequency.setValueAtTime(400, ctxAudio.currentTime);
+                    osc.frequency.setValueAtTime(600, ctxAudio.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(800, ctxAudio.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.2, ctxAudio.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctxAudio.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctxAudio.currentTime + 0.35);
+                }
+            } catch (e) {
+                // Audio Context unavailable
+            }
+        }
+
+        // --- UI NAVIGATION & TABS ---
+        function switchTab(tab) {
+            const tabs = ['play', 'map', 'leaderboard', 'builder', 'locker'];
+            tabs.forEach(t => {
+                const view = document.getElementById(`${t}-view`);
+                const btn = document.getElementById(`tab-${t}-btn`);
+                if (view) {
+                    view.classList.add('hidden');
+                    view.style.display = 'none';
+                }
+                if (btn) btn.className = "px-4 py-2 rounded-xl text-xs font-black tab-btn text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap";
+            });
+
+            const activeView = document.getElementById(`${tab}-view`);
+            const activeBtn = document.getElementById(`tab-${tab}-btn`);
+            if (activeView) {
+                activeView.classList.remove('hidden');
+                activeView.style.display = 'flex';
+            }
+            if (activeBtn) activeBtn.className = "px-4 py-2 rounded-xl text-xs font-black tab-btn tab-active flex items-center gap-2";
+
+            // Reset container scroll position so content is aligned independently
+            const mainContainer = document.querySelector('main');
+            if (mainContainer) mainContainer.scrollTop = 0;
+
+            if (tab === 'map') renderNormalLevels();
+            if (tab === 'leaderboard') renderLeaderboard();
+            if (tab === 'builder') renderSubmittedLevels();
+            if (tab === 'locker') renderLocker();
+        }
+
+        function changeDifficulty(val) {
+            difficulty = val;
+            const cfg = DIFF_SETTINGS[val];
+            document.getElementById('hud-diff-icon').innerText = cfg.icon;
+            document.getElementById('hud-diff-name').innerText = val;
+            showToast(`Dificultad seleccionada: ${cfg.label}`);
+        }
+
+        // --- LEVEL GENERATORS ---
+        function renderNormalLevels() {
+            const list = document.getElementById('map-levels-list');
+            if (!list) return;
+            list.innerHTML = "";
+
+            for (let i = 1; i <= 80; i++) {
+                const isUnlocked = i <= playerData.unlockedLevels;
+                const highscore = playerData.highscores[`level_${i}`] || 0;
+                const attempts = playerData.levelAttempts[`level_${i}`] || 0;
+
+                // Determine level difficulty tier for display & design
+                let tierLabel = "FÁCIL";
+                let tierBadgeClass = "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+                if (i > 15 && i <= 35) {
+                    tierLabel = "INTERMEDIO";
+                    tierBadgeClass = "bg-sky-500/20 text-sky-300 border-sky-500/40";
+                } else if (i > 35 && i <= 55) {
+                    tierLabel = "DIFÍCIL";
+                    tierBadgeClass = "bg-amber-500/20 text-amber-300 border-amber-500/40";
+                } else if (i > 55 && i <= 70) {
+                    tierLabel = "INSANO";
+                    tierBadgeClass = "bg-purple-500/20 text-purple-300 border-purple-500/40";
+                } else if (i > 70) {
+                    tierLabel = "DEMON 👹";
+                    tierBadgeClass = "bg-rose-500/20 text-rose-300 border-rose-500/40";
+                }
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl glass-card border flex flex-col justify-between shadow-xl ${isUnlocked ? 'border-amber-500/40 hover:border-amber-400' : 'border-slate-800 opacity-60'}`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-black text-amber-400 font-display">NIVEL ${i}</span>
+                            <span class="text-[9px] font-black tracking-wider uppercase px-2 py-0.5 rounded-full border ${tierBadgeClass} font-tech">${tierLabel}</span>
+                        </div>
+                        <div class="text-sm font-extrabold text-white font-display mb-1">Mundo de Leyendas ${i}</div>
+                        <div class="flex justify-between items-center text-xs text-slate-400 mb-3 font-tech">
+                            <span>Récord: <span class="text-emerald-400 font-bold">${highscore}%</span></span>
+                            <span>Intentos: <span class="text-purple-300 font-bold">${attempts}</span></span>
+                        </div>
+                    </div>
+                    <div>
+                        ${isUnlocked ? `
+                            <button onclick="startSpecificLevel(${i}, 'NORMAL')" class="w-full py-2 bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 rounded-xl text-xs font-black hover:opacity-90 font-display">
+                                ▶ JUGAR NIVEL
+                            </button>
+                        ` : `
+                            <button disabled class="w-full py-2 bg-slate-800 text-slate-500 rounded-xl text-xs font-black font-display cursor-not-allowed">
+                                🔒 BLOQUEADO
+                            </button>
+                        `}
+                    </div>
+                `;
+                list.appendChild(card);
+            }
+        }
+
+        function renderLeaderboard() {
+            const content = document.getElementById('leaderboard-content');
+            if (!content) return;
+            content.innerHTML = "";
+
+            // Generar una lista expandida de Top 200 jugadores
+            const leaderNames = [
+                "LegoMaster99", "FortniteKing", "SpinjitzuLord", "CyberRunner", "ShadowNinja",
+                "PixelPro", "VBucksGod", "GeometryStar", "DemonSlayer", "AlphaRunner",
+                "NeonKnight", "StormBreaker", "VaderX", "GokuUltra", "KratosGamer",
+                "SpeedyGonzales", "TitanRider", "OmegaZero", "AuraMaster", "VortexNinja"
+            ];
+
+            const leaders = [];
+            // Posición 1: Jugador actual
+            leaders.push({
+                rank: 1,
+                name: playerData.name || 'NinjaPro',
+                score: playerData.highscores['level_1'] || 100,
+                coins: playerData.coins
+            });
+
+            // Generar del 2 al 200
+            for (let i = 2; i <= 200; i++) {
+                const baseName = leaderNames[(i - 2) % leaderNames.length];
+                const tag = Math.floor(1000 + Math.random() * 9000);
+                const score = Math.max(15, 100 - Math.floor(i * 0.45));
+                const coins = Math.max(500, 15000 - i * 70);
+                leaders.push({
+                    rank: i,
+                    name: `${baseName}_${tag}`,
+                    score: score,
+                    coins: coins
+                });
+            }
+
+            leaders.forEach(l => {
+                const isPlayer = (l.rank === 1);
+                const row = document.createElement('div');
+                row.className = `p-3.5 rounded-2xl glass-card border flex items-center justify-between ${
+                    isPlayer ? 'border-amber-400 bg-amber-500/10 shadow-amber-500/20' : 'border-slate-800'
+                }`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl ${
+                            l.rank === 1 ? 'bg-amber-400 text-slate-950 font-black' :
+                            l.rank === 2 ? 'bg-slate-300 text-slate-950 font-black' :
+                            l.rank === 3 ? 'bg-amber-700 text-white font-black' :
+                            'bg-slate-800 text-slate-400 font-bold'
+                        } flex items-center justify-center text-xs font-display">
+                            #${l.rank}
+                        </span>
+                        <span class="text-xs sm:text-sm font-black ${isPlayer ? 'text-amber-300' : 'text-white'} font-display">${l.name}</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs font-tech">
+                        <span class="text-emerald-400 font-bold">Récord: ${l.score}%</span>
+                        <span class="text-cyan-300 font-bold">${l.coins.toLocaleString()} V</span>
+                    </div>
+                `;
+                content.appendChild(row);
+            });
+        }
+
+        // --- GAME ENGINE & CONTROLS ---
+        function startSpecificLevel(lvlId, mode = 'NORMAL') {
+            currentLevelId = lvlId;
+            currentMode = mode;
+            switchTab('play');
+            startGame();
+        }
+
+        // Pseudo-random number generator for deterministic level layouts
+        function seededRandom(seed) {
+            const x = Math.sin(seed++) * 10000;
+            return {
+                val: x - Math.floor(x),
+                nextSeed: seed
+            };
+        }
+
+        function generateLevelContent() {
+            obstacles = [];
+            jumpPads = [];
+            jumpOrbs = [];
+            coinsList = [];
+            levelLength = 7000 + currentLevelId * 800;
+
+            // Seed based strictly on level ID so layouts never change between attempts
+            let currentSeed = currentLevelId * 9999 + 12345;
+
+            let x = 400;
+            while (x < levelLength - 500) {
+                let rng = seededRandom(currentSeed);
+                const typeRand = rng.val;
+                currentSeed = rng.nextSeed;
+
+                if (typeRand < 0.35) {
+                    // Geometry Dash single spike (30px wide x 30px high)
+                    obstacles.push({ x: x, y: 320, width: 30, height: 30, type: 'spike' });
+                    
+                    rng = seededRandom(currentSeed);
+                    currentSeed = rng.nextSeed;
+                    if (currentLevelId > 25 && rng.val > 0.5) {
+                        obstacles.push({ x: x + 30, y: 320, width: 30, height: 30, type: 'spike' });
+                    }
+                    
+                    rng = seededRandom(currentSeed);
+                    currentSeed = rng.nextSeed;
+                    x += 200 + rng.val * 120; // Safe clearance gap
+                } else if (typeRand < 0.65) {
+                    // Geometry Dash Block Wall
+                    const blockW = 80;
+                    rng = seededRandom(currentSeed);
+                    currentSeed = rng.nextSeed;
+                    const blockH = 40 + Math.floor(rng.val * 2) * 40;
+
+                    obstacles.push({ x: x, y: 350 - blockH, width: blockW, height: blockH, type: 'block' });
+
+                    rng = seededRandom(currentSeed);
+                    currentSeed = rng.nextSeed;
+                    if (rng.val > 0.5) {
+                        coinsList.push({ x: x + blockW / 2, y: 350 - blockH - 35, radius: 14, collected: false });
+                    }
+
+                    // Guaranteed safe distance between walls and upcoming spikes (minimum 180px gap)
+                    rng = seededRandom(currentSeed);
+                    currentSeed = rng.nextSeed;
+                    x += blockW + 180 + rng.val * 100;
+                } else if (typeRand < 0.8) {
+                    // Jump Pad on ground with safe distance to spike
+                    jumpPads.push({ x: x, y: 340, width: 36, height: 10 });
+                    obstacles.push({ x: x + 200, y: 320, width: 30, height: 30, type: 'spike' });
+
+                    rng = seededRandom(currentSeed);
+                    currentSeed = rng.nextSeed;
+                    x += 350 + rng.val * 100;
+                } else {
+                    // Jump Orb with clear landing space
+                    jumpOrbs.push({ x: x, y: 240, radius: 16, used: false });
+                    obstacles.push({ x: x, y: 320, width: 30, height: 30, type: 'spike' });
+
+                    rng = seededRandom(currentSeed);
+                    currentSeed = rng.nextSeed;
+                    x += 280 + rng.val * 100;
+                }
+            }
+        }
+
+        function startGame() {
+            isPlaying = true;
+            isWinningAnimation = false;
+            portalAnimProgress = 0;
+            sessionCoins = 0;
+            cameraX = 0;
+            abilityCooldownTimer = 0; // Reset Cooldown
+
+            // Increment attempt counter for current level
+            playerData.levelAttempts[`level_${currentLevelId}`] = (playerData.levelAttempts[`level_${currentLevelId}`] || 0) + 1;
+            saveData();
+            updateHeaderStats();
+
+            player.x = 60;
+            player.y = 300;
+            player.vy = 0;
+            player.rotation = 0;
+            player.isGrounded = false;
+            player.hasShield = false;
+
+            generateLevelContent();
+
+            document.getElementById('game-overlay').classList.add('hidden');
+            document.getElementById('hud-session-coins').innerText = '0';
+            document.getElementById('victory-options').classList.add('hidden');
+            document.getElementById('overlay-action-buttons').classList.remove('hidden');
+            
+            const currentAttemptNum = playerData.levelAttempts[`level_${currentLevelId}`];
+            const attemptInfo = document.getElementById('attempt-info-overlay');
+            if (attemptInfo) {
+                attemptInfo.innerText = `Intento #${currentAttemptNum}`;
+            }
+
+            const hudAttemptCounter = document.getElementById('hud-attempt-counter');
+            if (hudAttemptCounter) {
+                hudAttemptCounter.innerText = `#${currentAttemptNum}`;
+            }
+
+            if (gameLoopId) cancelAnimationFrame(gameLoopId);
+            gameLoop();
+        }
+
+        function triggerAbility() {
+            if (!isPlaying || player.hasShield || abilityCooldownTimer > 0) return;
+            player.hasShield = true;
+            player.shieldTime = 180;
+            abilityCooldownTimer = ABILITY_COOLDOWN_MAX; // Start 10-second cooldown
+            playSound('win');
+            showToast("🛡️ ¡Escudo Neón Activado!");
+        }
+
+        function playNextLevel() {
+            currentLevelId++;
+            startGame();
+        }
+
+        function saveAndStay() {
+            saveData();
+            playSound('win');
+            showToast("💾 ¡Partida guardada correctamente!");
+        }
+
+        // --- GAME PHYSICS & RENDER LOOP ---
+        function resizeCanvas() {
+            if (!canvas) return;
+            const container = canvas.parentElement;
+            if (container) {
+                canvas.width = container.clientWidth;
+                canvas.height = container.clientHeight;
+                // Redraw frame immediately to avoid visual glitch/flicker
+                if (!isPlaying) {
+                    renderGameGraphics();
+                }
+            }
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        // RESET KEYS ON TAB/WINDOW BLUR TO PREVENT STUCK INPUTS
+        window.addEventListener('blur', () => {
+            keys.jump = false;
+        });
+
+        // CONTROLS LISTENERS
+        window.addEventListener('keydown', (e) => {
+            if (['Space', 'ArrowUp', 'KeyW'].includes(e.code)) {
+                keys.jump = true;
+                e.preventDefault();
+            }
+            if (e.code === 'KeyE') triggerAbility();
+            if (e.code === 'Enter' && !isPlaying) startGame();
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (['Space', 'ArrowUp', 'KeyW'].includes(e.code)) keys.jump = false;
+        });
+
+        const touchJumpBtn = document.getElementById('touch-jump-btn');
+        if (touchJumpBtn) {
+            const setJumpTrue = (e) => { e.preventDefault(); keys.jump = true; };
+            const setJumpFalse = (e) => { e.preventDefault(); keys.jump = false; };
+            
+            touchJumpBtn.addEventListener('touchstart', setJumpTrue, { passive: false });
+            touchJumpBtn.addEventListener('touchend', setJumpFalse, { passive: false });
+            touchJumpBtn.addEventListener('touchcancel', setJumpFalse, { passive: false });
+            touchJumpBtn.addEventListener('mousedown', setJumpTrue);
+            touchJumpBtn.addEventListener('mouseup', setJumpFalse);
+            touchJumpBtn.addEventListener('mouseleave', setJumpFalse);
+        }
+
+        function handleCollisions() {
+            const playerBox = { left: cameraX + player.x, right: cameraX + player.x + player.width, top: player.y, bottom: player.y + player.height };
+
+            if (player.y + player.height >= 350) {
+                player.y = 350 - player.height;
+                player.vy = 0;
+                player.isGrounded = true;
+                // Snap rotation to nearest 90 degrees when touching ground
+                player.rotation = Math.round(player.rotation / (Math.PI / 2)) * (Math.PI / 2);
+            } else {
+                player.isGrounded = false;
+            }
+
+            // Jump Pads Collision
+            jumpPads.forEach(pad => {
+                const padBox = { left: pad.x, right: pad.x + pad.width, top: pad.y, bottom: pad.y + pad.height };
+                if (playerBox.right > padBox.left && playerBox.left < padBox.right && playerBox.bottom >= padBox.top && playerBox.top < padBox.bottom && player.vy >= 0) {
+                    if (currentMode === 'TROLL') {
+                        // TROLL MECHANIC: Trampolines kill you!
+                        if (player.hasShield) {
+                            player.hasShield = false;
+                            pad.x = -999;
+                            playSound('win');
+                        } else {
+                            gameOver(false);
+                        }
+                    } else {
+                        player.vy = -17; // Super Jump
+                        player.isGrounded = false;
+                        playSound('jump');
+                    }
+                }
+            });
+
+            // Jump Orbs Collision & Triggering
+            jumpOrbs.forEach(orb => {
+                const dx = (cameraX + player.x + player.width / 2) - orb.x;
+                const dy = (player.y + player.height / 2) - orb.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < orb.radius + player.width / 2) {
+                    if (currentMode === 'TROLL') {
+                        // TROLL MECHANIC: Orbs kill you on touch!
+                        if (player.hasShield) {
+                            player.hasShield = false;
+                            orb.x = -999;
+                            playSound('win');
+                        } else {
+                            gameOver(false);
+                        }
+                    } else if (keys.jump) {
+                        player.vy = -14.5; // Mid-air jump launch
+                        playSound('jump');
+                    }
+                }
+            });
+
+            obstacles.forEach(obs => {
+                const obsBox = { left: obs.x, right: obs.x + obs.width, top: obs.y, bottom: obs.y + obs.height };
+
+                if (playerBox.right > obsBox.left && playerBox.left < obsBox.right && playerBox.bottom > obsBox.top && playerBox.top < obsBox.bottom) {
+                    if (currentMode === 'TROLL') {
+                        // TROLL MECHANIC: Spikes and blocks are non-lethal intangibles!
+                        return;
+                    }
+
+                    if (obs.type === 'spike') {
+                        if (player.hasShield) {
+                            player.hasShield = false;
+                            obs.x = -999;
+                            playSound('win');
+                        } else {
+                            gameOver(false);
+                        }
+                    } else if (obs.type === 'block') {
+                        // Smooth robust vertical collision threshold against floor clipping
+                        const prevBottom = player.y + player.height - Math.max(0, player.vy);
+                        if (prevBottom <= obsBox.top + 8 && player.vy >= 0) {
+                            player.y = obsBox.top - player.height;
+                            player.vy = 0;
+                            player.isGrounded = true;
+                            player.rotation = Math.round(player.rotation / (Math.PI / 2)) * (Math.PI / 2);
+                        } else {
+                            if (player.hasShield) {
+                                player.hasShield = false;
+                                obs.x = -999;
+                                playSound('win');
+                            } else {
+                                gameOver(false);
+                            }
+                        }
+                    }
+                }
+            });
+
+            coinsList.forEach(c => {
+                if (!c.collected) {
+                    const dx = (cameraX + player.x + player.width / 2) - c.x;
+                    const dy = (player.y + player.height / 2) - c.y;
+                    if (Math.sqrt(dx * dx + dy * dy) < c.radius + player.width / 2) {
+                        c.collected = true;
+                        sessionCoins += 100;
+                        playerData.coins += 100;
+                        playSound('coin');
+                        const hudCoin = document.getElementById('hud-session-coins');
+                        if (hudCoin) hudCoin.innerText = sessionCoins.toString();
+                    }
+                }
+            });
+        }
+
+        function gameOver(victory) {
+            isPlaying = false;
+            keys.jump = false; // Reset key state on game over
+            if (gameLoopId) {
+                cancelAnimationFrame(gameLoopId);
+                gameLoopId = null;
+            }
+            saveData();
+
+            const overlay = document.getElementById('game-overlay');
+            const title = document.getElementById('overlay-title');
+            const subtitle = document.getElementById('overlay-subtitle');
+            const actionBtns = document.getElementById('overlay-action-buttons');
+            const victoryBtns = document.getElementById('victory-options');
+
+            if (overlay) overlay.classList.remove('hidden');
+
+            if (victory) {
+                playSound('win');
+                if (currentLevelId >= playerData.unlockedLevels) {
+                    playerData.unlockedLevels = currentLevelId + 1;
+                }
+                playerData.highscores[`level_${currentLevelId}`] = 100;
+                saveData();
+
+                if (title) title.innerText = "¡NIVEL COMPLETADO!";
+                if (subtitle) subtitle.innerText = `¡Felicidades! Superaste el Nivel ${currentLevelId} y recolectaste ${sessionCoins} V-Bucks.`;
+                if (actionBtns) actionBtns.classList.add('hidden');
+                if (victoryBtns) {
+                    victoryBtns.classList.remove('hidden');
+                    victoryBtns.classList.add('flex');
+                }
+            } else {
+                playSound('hit');
+                const progress = Math.min(100, Math.floor((cameraX / Math.max(1, levelLength)) * 100));
+                if (progress > (playerData.highscores[`level_${currentLevelId}`] || 0)) {
+                    playerData.highscores[`level_${currentLevelId}`] = progress;
+                }
+                saveData();
+
+                if (title) title.innerText = "¡HAS CAÍDO!";
+                if (subtitle) subtitle.innerText = `Llegaste al ${progress}% del Nivel ${currentLevelId}. ¡Sigue intentando!`;
+                if (actionBtns) actionBtns.classList.remove('hidden');
+                if (victoryBtns) victoryBtns.classList.add('hidden');
+            }
+        }
+
+        function renderGameGraphics() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = "rgba(6, 182, 212, 0.15)";
+            ctx.lineWidth = 1;
+            const gridOffset = (cameraX * 0.5) % 40;
+            for (let x = -gridOffset; x < canvas.width; x += 40) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = "#0f172a";
+            ctx.fillRect(0, 350, canvas.width, canvas.height - 350);
+            ctx.strokeStyle = "#10b981";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, 350);
+            ctx.lineTo(canvas.width, 350);
+            ctx.stroke();
+
+            // Draw Jump Pads
+            jumpPads.forEach(pad => {
+                const screenX = pad.x - cameraX;
+                if (screenX > -50 && screenX < canvas.width + 50) {
+                    // Futuristic Neon Base
+                    const grad = ctx.createLinearGradient(screenX, pad.y, screenX, pad.y + pad.height);
+                    grad.addColorStop(0, "#06b6d4");
+                    grad.addColorStop(1, "#0284c7");
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.roundRect(screenX, pad.y, pad.width, pad.height, 4);
+                    ctx.fill();
+                    ctx.strokeStyle = "#a5f3fc";
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    // Glowing Upward Arrow Icon
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath();
+                    ctx.moveTo(screenX + pad.width / 2, pad.y + 2);
+                    ctx.lineTo(screenX + pad.width / 2 - 6, pad.y + 7);
+                    ctx.lineTo(screenX + pad.width / 2 + 6, pad.y + 7);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+            });
+
+            // Draw Jump Orbs with Pulsing Neon Ring Icon
+            jumpOrbs.forEach(orb => {
+                const screenX = orb.x - cameraX;
+                if (screenX > -50 && screenX < canvas.width + 50) {
+                    const time = Date.now() * 0.005;
+                    const pulseRadius = orb.radius + Math.sin(time) * 3;
+
+                    // Outer Glow Ring
+                    ctx.fillStyle = "rgba(234, 179, 8, 0.25)";
+                    ctx.beginPath();
+                    ctx.arc(screenX, orb.y, pulseRadius + 6, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Inner Glowing Ring
+                    ctx.strokeStyle = "#fde047";
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(screenX, orb.y, pulseRadius, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    // Core Orb
+                    ctx.fillStyle = "#eab308";
+                    ctx.beginPath();
+                    ctx.arc(screenX, orb.y, orb.radius - 5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            });
+
+            obstacles.forEach(obs => {
+                const screenX = obs.x - cameraX;
+                if (screenX > -100 && screenX < canvas.width + 100) {
+                    if (obs.type === 'spike') {
+                        // Sharp classic Geometry Dash Spikes with Gradient
+                        const spikeGrad = ctx.createLinearGradient(screenX, obs.y, screenX, obs.y + obs.height);
+                        spikeGrad.addColorStop(0, "#f87171");
+                        spikeGrad.addColorStop(1, "#991b1b");
+                        ctx.fillStyle = spikeGrad;
+                        ctx.beginPath();
+                        ctx.moveTo(screenX, obs.y + obs.height);
+                        ctx.lineTo(screenX + obs.width / 2, obs.y);
+                        ctx.lineTo(screenX + obs.width, obs.y + obs.height);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.strokeStyle = "#fca5a5";
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+
+                        // Inner spike detail line
+                        ctx.fillStyle = "rgba(255,255,255,0.4)";
+                        ctx.beginPath();
+                        ctx.moveTo(screenX + obs.width * 0.35, obs.y + obs.height);
+                        ctx.lineTo(screenX + obs.width / 2, obs.y + obs.height * 0.3);
+                        ctx.lineTo(screenX + obs.width * 0.65, obs.y + obs.height);
+                        ctx.closePath();
+                        ctx.fill();
+                    } else if (obs.type === 'block') {
+                        // Geometry Dash Styled Walls (Double cyan outline with inner bevel & grid)
+                        ctx.fillStyle = "#0f172a";
+                        ctx.fillRect(screenX, obs.y, obs.width, obs.height);
+
+                        // Outer Cyan Border
+                        ctx.strokeStyle = "#06b6d4";
+                        ctx.lineWidth = 3;
+                        ctx.strokeRect(screenX, obs.y, obs.width, obs.height);
+
+                        // Inner Bevel Highlight
+                        ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+                        ctx.lineWidth = 1.5;
+                        ctx.strokeRect(screenX + 4, obs.y + 4, obs.width - 8, obs.height - 8);
+
+                        // Geometry Dash Cross/Grid Center Design
+                        ctx.beginPath();
+                        ctx.moveTo(screenX + 8, obs.y + 8);
+                        ctx.lineTo(screenX + obs.width - 8, obs.y + obs.height - 8);
+                        ctx.moveTo(screenX + obs.width - 8, obs.y + 8);
+                        ctx.lineTo(screenX + 8, obs.y + obs.height - 8);
+                        ctx.strokeStyle = "rgba(6, 182, 212, 0.25)";
+                        ctx.stroke();
+                    }
+                }
+            });
+
+            // Render HD V-Bucks Medallions
+            coinsList.forEach(c => {
+                if (!c.collected) {
+                    const screenX = c.x - cameraX;
+                    if (screenX > -50 && screenX < canvas.width + 50) {
+                        // Outer Glow Ring
+                        ctx.fillStyle = "rgba(6, 182, 212, 0.25)";
+                        ctx.beginPath();
+                        ctx.arc(screenX, c.y, c.radius + 3, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Medallion Base
+                        ctx.fillStyle = "#0284c7";
+                        ctx.beginPath();
+                        ctx.arc(screenX, c.y, c.radius, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Cyan Border
+                        ctx.strokeStyle = "#38bdf8";
+                        ctx.lineWidth = 2.5;
+                        ctx.stroke();
+
+                        // V Symbol
+                        ctx.fillStyle = "#ffffff";
+                        ctx.font = "900 12px Orbitron, sans-serif";
+                        ctx.textAlign = "center";
+                        ctx.textBaseline = "middle";
+                        ctx.fillText("V", screenX, c.y + 1);
+                    }
+                }
+            });
+
+            // PORTAL ANIMATION AND SUCTION EFFECTS
+            const portalX = levelLength - cameraX;
+            const portalY = 280;
+            if (portalX > -120 && portalX < canvas.width + 120) {
+                const time = Date.now() * 0.006;
+
+                // Animated Outer Vortex Swirl
+                for (let i = 0; i < 3; i++) {
+                    ctx.strokeStyle = i % 2 === 0 ? "rgba(168, 85, 247, 0.6)" : "rgba(56, 189, 248, 0.6)";
+                    ctx.lineWidth = 4 - i;
+                    ctx.beginPath();
+                    ctx.arc(portalX, portalY, 55 + i * 8 + Math.sin(time + i) * 4, time * (i + 1), time * (i + 1) + Math.PI * 1.5);
+                    ctx.stroke();
+                }
+
+                // Portal Core
+                const portalGrad = ctx.createRadialGradient(portalX, portalY, 10, portalX, portalY, 50);
+                portalGrad.addColorStop(0, "#c084fc");
+                portalGrad.addColorStop(0.6, "#7e22ce");
+                portalGrad.addColorStop(1, "#020617");
+
+                ctx.fillStyle = portalGrad;
+                ctx.beginPath();
+                ctx.arc(portalX, portalY, 50, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                // Inner Spiral Center
+                ctx.strokeStyle = "#f472b6";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(portalX, portalY, 24, time * 2, time * 2 + Math.PI * 1.2);
+                ctx.stroke();
+            }
+
+            // Render Character Cube with Suction / Scale Effect when entering Portal
+            const equippedSkin = SKINS.find(s => s.id === playerData.equippedSkin) || SKINS[0];
+            
+            ctx.save();
+            if (isWinningAnimation) {
+                // Interpolate player position into portal center
+                const targetX = portalX;
+                const targetY = portalY;
+                const currentDrawX = (player.x + player.width / 2) * (1 - portalAnimProgress) + targetX * portalAnimProgress;
+                const currentDrawY = (player.y + player.height / 2) * (1 - portalAnimProgress) + targetY * portalAnimProgress;
+                const scale = Math.max(0.05, 1 - portalAnimProgress);
+
+                ctx.translate(currentDrawX, currentDrawY);
+                ctx.scale(scale, scale);
+                ctx.rotate(player.rotation + portalAnimProgress * Math.PI * 6);
+            } else {
+                ctx.translate(player.x + player.width / 2, player.y + player.height / 2);
+                ctx.rotate(player.rotation);
+            }
+
+            // Cuerpo principal del cubo según el color de la skin equipada
+            ctx.fillStyle = equippedSkin.color || "#10b981";
+            ctx.fillRect(-player.width / 2, -player.height / 2, player.width, player.height);
+            ctx.strokeStyle = equippedSkin.accent || "#34d399";
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(-player.width / 2, -player.height / 2, player.width, player.height);
+
+            // Detalle interior del cubo
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.4)";
+            ctx.strokeRect(-player.width / 4, -player.height / 4, player.width / 2, player.height / 2);
+
+            // Dibujar icono de la skin equipada sobre el cubo
+            if (equippedSkin.icon) {
+                ctx.fillStyle = "#020617";
+                ctx.font = "900 16px 'Font Awesome 6 Free'";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                // Renderizado limpio de la silueta central
+                ctx.fillRect(-player.width / 6, -player.height / 6, player.width / 3, player.height / 3);
+            }
+
+            ctx.restore();
+
+            if (player.hasShield && !isWinningAnimation) {
+                ctx.strokeStyle = "#c084fc";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(player.x + player.width / 2, player.y + player.height / 2, 28, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        }
+
+        function gameLoop() {
+            if (!isPlaying) return;
+
+            const cfg = DIFF_SETTINGS[difficulty] || DIFF_SETTINGS.NORMAL;
+
+            // Trigger Portal Suction Phase when reaching end of level
+            if (cameraX >= levelLength - 100 && !isWinningAnimation) {
+                isWinningAnimation = true;
+                portalAnimProgress = 0;
+            }
+
+            if (isWinningAnimation) {
+                portalAnimProgress += 0.035;
+                renderGameGraphics();
+                if (portalAnimProgress >= 1) {
+                    gameOver(true);
+                    return;
+                }
+                gameLoopId = requestAnimationFrame(gameLoop);
+                return;
+            }
+
+            cameraX += cfg.speed;
+
+            // Handle ability cooldown timer reduction and UI text update
+            if (abilityCooldownTimer > 0) {
+                abilityCooldownTimer--;
+                const cdSec = (abilityCooldownTimer / 60).toFixed(1);
+                const cdEl = document.getElementById('hud-ability-cd');
+                if (cdEl) {
+                    cdEl.innerText = `${cdSec}s`;
+                    cdEl.className = "text-[10px] text-amber-400 font-extrabold font-mono mt-0.5";
+                }
+            } else {
+                const cdEl = document.getElementById('hud-ability-cd');
+                if (cdEl) {
+                    cdEl.innerText = "LISTO";
+                    cdEl.className = "text-[10px] text-emerald-400 font-extrabold font-mono mt-0.5 animate-pulse";
+                }
+            }
+
+            if (keys.jump && player.isGrounded) {
+                player.vy = cfg.jump;
+                player.isGrounded = false;
+                playSound('jump');
+            }
+
+            // Rotation physics when jumping in mid-air
+            if (!player.isGrounded) {
+                player.rotation += 0.12;
+            }
+
+            player.vy += cfg.gravity;
+            player.y += player.vy;
+
+            if (player.hasShield) {
+                player.shieldTime--;
+                if (player.shieldTime <= 0) player.hasShield = false;
+            }
+
+            handleCollisions();
+
+            const progress = Math.min(100, Math.floor((cameraX / levelLength) * 100));
+            document.getElementById('hud-score').innerText = `${progress}%`;
+            document.getElementById('hud-progress-bar').style.width = `${progress}%`;
+
+            if (cameraX >= levelLength) {
+                gameOver(true);
+                return;
+            }
+
+            renderGameGraphics();
+            gameLoopId = requestAnimationFrame(gameLoop);
+        }
+
+        window.onload = function() {
+            loadSavedData();
+            updateEquippedBadge();
+            resizeCanvas();
+        };
+    </script>
+</body>
+</html>
